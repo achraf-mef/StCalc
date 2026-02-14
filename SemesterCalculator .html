@@ -1,0 +1,69 @@
+<!DOCTYPE html><html>
+<head>
+    <meta charset="UTF-8">
+    <title>Semester Average Calculator</title>
+    <style>
+        body {font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4;}
+        .container {background: white; padding: 20px; border-radius: 10px; max-width: 500px; margin: auto;}
+        input {width:100%; padding:8px; margin:5px 0 15px 0; border-radius:5px; border:1px solid #ccc;}
+        button {width:100%; padding:10px; border:none; border-radius:5px; background-color:#4CAF50; color:white; font-size:16px;}
+        .result {margin-top:15px; font-size:18px; font-weight:bold; text-align:center;}
+    </style>
+</head>
+<body><div class="container">
+    <h2>Semester Average Calculator</h2><h3>
+<label>Chemisty 1 DW</label><input type="number" id="chimie_dw">
+<label>Chemistry 1 Exam</label><input type="number" id="chimie_exam">
+<label>Physics 1 DW</label><input type="number" id="physique_dw">
+<label>Physics 1 Exam</label><input type="number" id="physique_exam">
+<label>Analyse 1 DW</label><input type="number" id="analyse_dw">
+<label>Analyse 1 Exam</label><input type="number" id="analyse_exam">
+<label>Algebra 1 DW</label><input type="number" id="algebra_dw">
+<label>Algebra 1 Exam</label><input type="number" id="algebra_exam">
+<label>Info PW</label><input type="number" id="info_dw">
+<label>Info Exam</label><input type="number" id="info_exam">
+
+
+<label>PW Chemistry</label><input type="number" id="tp_chimie">
+<label>PW Physics</label><input type="number" id="tp_physique">
+<label>EDD</label><input type="number" id="edd">
+<label>MST</label><input type="number" id="mst">
+
+<button onclick="calculateAverage()">Calculate Average</button>
+
+<div class="result" id="result"></div>
+
+</div><script>
+function subjectFinal(dw, exam) {
+    return dw*0.4 + exam*0.6;
+}
+
+function calculateAverage() {
+    let chimie = subjectFinal(parseFloat(document.getElementById('chimie_dw').value)||0, parseFloat(document.getElementById('chimie_exam').value)||0);
+    let physique = subjectFinal(parseFloat(document.getElementById('physique_dw').value)||0, parseFloat(document.getElementById('physique_exam').value)||0);
+    let analyse = subjectFinal(parseFloat(document.getElementById('analyse_dw').value)||0, parseFloat(document.getElementById('analyse_exam').value)||0);
+    let algebra = subjectFinal(parseFloat(document.getElementById('algebra_dw').value)||0, parseFloat(document.getElementById('algebra_exam').value)||0);
+    let info = subjectFinal(parseFloat(document.getElementById('info_dw').value)||0, parseFloat(document.getElementById('info_exam').value)||0);
+    let tp_chimie = parseFloat(document.getElementById('tp_chimie').value)||0;
+    let tp_physique = parseFloat(document.getElementById('tp_physique').value)||0;
+    let edd = parseFloat(document.getElementById('edd').value)||0;
+    let mst = parseFloat(document.getElementById('mst').value)||0;
+
+    let total = chimie*3 + physique*3 + analyse*3 + algebra*2 + info*2 + tp_chimie + tp_physique + edd + mst;
+    let average = total / 17;
+
+    let message = '';
+    if(average>=14) message='هربت للزمان';
+    else if(average>=12) message='اه يا الخباش';
+    else if(average>=11) message='خباش مبتدأ';
+    else if(average>=10.20) message='شاطر';
+    else if(average>=10) message='ربي يحبك';
+    else if(average>=9) message='مزال s2';
+    else if(average>=8) message='راطرابج';
+    else if(average>=7) message='حالتك صعيبة';
+    else message='هههههههههخخخههخخخهههههههخخخخخخ';
+
+    document.getElementById('result').innerText = 'Semester Average = ' + average.toFixed(2) + '\n' + message;
+}
+</script></body>
+</html>
